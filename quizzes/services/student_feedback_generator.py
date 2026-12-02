@@ -10,6 +10,7 @@ Uses OpenAI to analyze quiz mistakes and generate:
 
 import json
 import logging
+import os
 import re
 from typing import Dict, List, Any, Optional
 
@@ -45,7 +46,6 @@ class StudentFeedbackGenerator:
         api_key = getattr(settings, 'OPENAI_API_KEY', None)
         if not api_key:
             # Try environment variable
-            import os
             api_key = os.getenv('OPENAI_API_KEY')
         
         if not api_key:
@@ -54,7 +54,11 @@ class StudentFeedbackGenerator:
             )
         
         self.client = OpenAI(api_key=api_key)
-        self.model = getattr(settings, 'OPENAI_MODEL', 'gpt-4')
+        self.model = (
+            getattr(settings, 'OPENAI_MODEL', None)
+            or os.getenv('OPENAI_MODEL')
+            or 'gpt-4o-mini'
+        )
     
     def generate_feedback(self, submission) -> Dict[str, Any]:
         """
