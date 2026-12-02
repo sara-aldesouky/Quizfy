@@ -1815,7 +1815,9 @@ def performance_analytics_dashboard(request):
                 pdf_id=pdf_id,
                 excel_id=excel_id,
                 min_students_affected=1,
-                confidence_threshold=0.65,
+                # Class analysis should show every topic with recorded mistakes.
+                # Confidence remains visible as context instead of hiding low-sample topics.
+                confidence_threshold=0.0,
             ),
             classified,
             results,
